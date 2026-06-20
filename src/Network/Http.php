@@ -368,8 +368,6 @@ class Http
         /*
          * Close resources
          */
-        curl_close($curl);
-
         if ($this->streamFile) {
             rewind($headerStream);
             $this->headers = $this->headerToArray(stream_get_contents($headerStream));
