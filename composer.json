@@ -57,16 +57,9 @@
         "php-parallel-lint/php-parallel-lint": "^1.0",
         "meyfa/phpunit-assert-gd": "^4.2",
         "mockery/mockery": "^1.6|^2.0",
-        "dms/phpunit-arraysubset-asserts": "dev-add-phpunit-11-support",
         "orchestra/testbench": "^10.0",
         "larastan/larastan": "^3.6.0"
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/pieterocp/phpunit-arraysubset-asserts"
-        }
-    ],
     "suggest": {
         "ext-pdo_dblib": "Required to use MS SQL Server databases",
         "ext-pdo_mysql": "Required to use MySQL databases",
@@ -90,7 +83,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Winter\\Storm\\Tests\\": "tests/"
+            "Winter\\Storm\\Tests\\": "tests/",
+            "DMS\\PHPUnitExtensions\\ArraySubset\\": "tests/concerns/arraysubset/"
         }
     },
     "scripts": {
