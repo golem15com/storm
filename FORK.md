@@ -21,6 +21,32 @@ that entry falls back to upstream Packagist.
   — adds `extra.branch-alias.dev-laravel12 = 1.3.x-dev` and this FORK.md. No
   behavioral source change.
 
+- `fix(21-03): remove no-op curl_close() PHP-8.5 deprecation in Http.php`
+  — deletes the single `curl_close($curl);` call in `src/Network/Http.php` (under
+  the `/* Close resources */` comment). `curl_close()` is a no-op since PHP 8.0 and
+  deprecated since PHP 8.5; removing it drops the only code-level PHP-8.5 deprecation
+  in the fork test suite. No behavioral change (curl handle is freed automatically).
+
+- `test(21-03): vendor ArraySubset trait (FORK-05); drop pieterocp branch + dms dep`
+  — vendors the `ArraySubsetAsserts` trait + its `ArraySubset` constraint (MIT,
+  Copyright 2019 Rafael Dohms) into `tests/concerns/arraysubset/` under the
+  **original** `DMS\PHPUnitExtensions\ArraySubset\` namespace, mapped via
+  `composer.json` `autoload-dev` PSR-4 (`DMS\PHPUnitExtensions\ArraySubset\` →
+  `tests/concerns/arraysubset/`) — so the sole consumer `tests/Network/HttpTest.php`
+  needs **no edit** (its `use` line at line 8 is unchanged). The constraint is
+  adapted to PHPUnit 11 `Constraint` signatures (`evaluate(mixed …): ?bool`,
+  `toString(bool $exportObjects = false): string` using the static
+  `PHPUnit\Util\Exporter::export()`, `fail(mixed, string, ?ComparisonFailure …): never`,
+  `failureDescription(mixed …): string`); all other logic matches upstream v0.5.0.
+  Copied byte-for-byte from the already-code-reviewed Phase-19
+  `modules/system/tests/concerns/arraysubset/**` analog (NOT re-derived from upstream).
+  **Key difference vs the wn-system-module fork:** here the
+  `dms/phpunit-arraysubset-asserts` require-dev entry AND the `pieterocp`
+  `repositories` VCS block were **present-and-removed** (not already-absent) — both
+  excised so the build carries no personal/transient VCS branch (FORK-05). The
+  pre-existing `Winter\Storm\Tests\` autoload-dev entry was preserved (merge, not
+  replace). MIT LICENSE retained at `tests/concerns/arraysubset/LICENSE`.
+
 ## Re-convergence
 
 ```bash
